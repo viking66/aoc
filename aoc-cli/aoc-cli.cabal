@@ -1,0 +1,20 @@
+cabal-version:       3.0
+name:                aoc-cli
+version:             0.1.0.0
+synopsis:            Advent of Code Haskell CLI
+category:            AdventOfCode
+build-type:          Simple
+
+executable aoc
+  main-is:           Main.hs
+  hs-source-dirs:    app
+  default-language:  Haskell2010
+  ghc-options:       -Wall -O2
+  build-depends:
+      base >=4.14 && <5
+    , text >=1.2 && <2.2
+    , containers >=0.6 && <0.8
+    , filepath >=1.4 && <1.5
+    , directory >=1.3 && <1.4
+    , aoc-core
+    , aoc-2025
