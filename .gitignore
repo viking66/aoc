@@ -1,1 +1,3 @@
-.direnv
+.direnv/
+dist-newstyle/
+.hie/
