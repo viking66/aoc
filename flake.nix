@@ -2,7 +2,7 @@
   description = "Advent of Code Haskell framework";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url     = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -11,39 +11,30 @@
       let
         pkgs = import nixpkgs {
           inherit system;
-          config.allowUnfree = true;
+          overlays = [ self.overlays.default ];
         };
-
-        # ⬅️ Pin to a specific GHC version, following your other flake's pattern
-        # Change `ghc910` here if you want a different major version later.
-        hp = pkgs.haskell.packages.ghc910;
-
-        aoc-core = hp.callCabal2nix "aoc-core" ./aoc-core { };
-        aoc-2025 = hp.callCabal2nix "aoc-2025" ./aoc-2025 { };
-        aoc-cli  = hp.callCabal2nix "aoc-cli"  ./aoc-cli  { };
       in {
         packages = {
-          default  = aoc-cli;
-          aoc-core = aoc-core;
-          aoc-2025 = aoc-2025;
-          aoc-cli  = aoc-cli;
+          default   = pkgs.myHsPkgs.aoc-cli;
+          aoc-cli   = pkgs.myHsPkgs.aoc-cli;
+          aoc-core  = pkgs.myHsPkgs.aoc-core;
+          aoc-y2025 = pkgs.myHsPkgs.aoc-y2025;
         };
 
-        devShells.default = hp.shellFor {
-          packages = p: [
-            aoc-core
-            aoc-2025
-            aoc-cli
+        devShells.default = pkgs.myHsPkgs.shellFor {
+          packages = hpkgs: [
+            hpkgs.aoc-cli
+            hpkgs.aoc-y2025
+            hpkgs.aoc-core
           ];
 
           nativeBuildInputs = [
-            hp.ghc                    # ⬅️ GHC 9.10 from the pinned set
-            hp.cabal-install
-            hp.haskell-language-server
-            hp.fourmolu
-            hp.hlint
-            hp.stan
-            hp.weeder
+            pkgs.myHsPkgs.haskell-language-server
+            pkgs.myHsPkgs.cabal-install
+            pkgs.myHsPkgs.fourmolu
+            pkgs.myHsPkgs.hlint
+            pkgs.myHsPkgs.stan
+            pkgs.myHsPkgs.weeder
             pkgs.ghciwatch
             pkgs.zlib
             pkgs.zlib.dev
@@ -51,5 +42,22 @@
 
           withHoogle = true;
         };
-      });
+      }
+    ) // {
+      overlays.default = self: super: {
+        myHsPkgs = self.haskell.packages.ghc910.override (old: {
+          overrides =
+            let
+              hlib = self.haskell.lib.compose;
+            in
+            self.lib.composeManyExtensions [
+              (hlib.packageSourceOverrides {
+                aoc-core  = ./aoc-core;
+                aoc-y2025 = ./aoc-y2025;
+                aoc-cli   = ./aoc-cli;
+              })
+            ];
+        });
+      };
+    };
 }

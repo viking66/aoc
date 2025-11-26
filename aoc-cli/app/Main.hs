@@ -5,12 +5,11 @@ module Main where
 
 import           AOC.Solution
 import qualified Data.Map.Strict      as Map
-import           Data.Maybe           (fromMaybe)
 import           Data.Text            (Text)
 import qualified Data.Text.IO         as T
 import           System.Environment   (getArgs)
 import           System.FilePath      ((</>))
-import           Y2025.Day01          (solution)
+-- import           Y2025.Day01          (solution)
 
 -- Simple types for now
 type Year = Int
@@ -22,7 +21,8 @@ data SomeSolution =
 
 solutions :: Map.Map (Year, Day) SomeSolution
 solutions = Map.fromList
-  [ ((2025, 1), SomeSolution solution)
+  [
+  -- ((2025, 1), SomeSolution solution)
   -- Add more days as you go:
   -- , ((2025, 2), SomeSolution Y2025.Day02.solution)
   ]

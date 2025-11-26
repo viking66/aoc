@@ -7,7 +7,6 @@ module AOC.Solution
   ) where
 
 import           Data.Text     (Text)
-import qualified Data.Text     as T
 import qualified Data.Text.IO  as T
 
 -- | A pure description of a day's solution.
