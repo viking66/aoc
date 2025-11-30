@@ -2,6 +2,3 @@ packages:
   aoc-core
   aoc-y2025
   aoc-cli
-
-package *
-  ghc-options: -fwrite-ide-info -hiedir=.hie

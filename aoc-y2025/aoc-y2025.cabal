@@ -46,8 +46,27 @@ library
     -- other-modules:
     -- other-extensions:
     build-depends:
-        base ^>=4.20.1.0,
+        base,
         aoc-core,
         text,
     hs-source-dirs:   src
     default-language: GHC2024
+
+test-suite aoc-y2025-test
+    import:
+        warnings,
+        extensions,
+    type:               exitcode-stdio-1.0
+    hs-source-dirs:     test
+    main-is:            Spec.hs
+    other-modules:
+        Y2025.Day01Spec,
+    build-depends:
+        base,
+        aoc-core,
+        aoc-y2025,
+        hspec,
+        text
+    build-tool-depends:
+        hspec-discover:hspec-discover
+    default-language:   GHC2024

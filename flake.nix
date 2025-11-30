@@ -45,7 +45,7 @@
       }
     ) // {
       overlays.default = self: super: {
-        myHsPkgs = self.haskell.packages.ghc910.override (old: {
+        myHsPkgs = self.haskell.packages.ghc912.override (old: {
           overrides =
             let
               hlib = self.haskell.lib.compose;

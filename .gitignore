@@ -1,3 +1,5 @@
 .direnv/
 dist-newstyle/
 .hie/
+.aoc-session
+inputs/
