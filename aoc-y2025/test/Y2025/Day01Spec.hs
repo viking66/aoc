@@ -23,8 +23,8 @@ spec = do
     describe "Y2025.Day01" $ do
         it "echoes the input for both parts" $
             shouldParse solution exampleInput $ \parsed -> do
-                solution.part1 parsed `shouldBe` exampleInput
-                solution.part2 parsed `shouldBe` exampleInput
+                solution.part1 parsed `shouldBe` 3
+                solution.part2 parsed `shouldBe` 6
 
 exampleInput :: Text
-exampleInput = "rambutan\n"
+exampleInput = "L68\nL30\nR48\nL5\nR60\nL55\nL1\nL99\nR14\nL82\n"
