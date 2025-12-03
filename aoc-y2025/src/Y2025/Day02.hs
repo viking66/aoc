@@ -15,7 +15,7 @@ solution =
     Solution
         { parse = parse
         , part1 = part1
-        , part2 = const 0
+        , part2 = part2
         }
 
 data Range = Range Int Int
@@ -55,3 +55,20 @@ part1 = sum . map rangeSum
         divisor = 10 ^ half
 
     dupNumber n = let s = show n in read (s ++ s)
+
+part2 :: [Range] -> Int
+part2 = sum . map rangeSum
+  where
+    rangeSum (Range m n) = sum $ filter invalid [m .. n]
+
+    invalid m = any (allEq . chunks s) [1 .. length s `div` 2]
+      where
+        s = show m
+
+    chunks [] _ = []
+    chunks xs n =
+        let (ys, zs) = splitAt n xs
+         in ys : chunks zs n
+
+    allEq [] = True
+    allEq (x : ys) = foldl' (\b a -> b && a == x) True ys
