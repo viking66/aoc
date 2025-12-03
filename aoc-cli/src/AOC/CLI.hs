@@ -12,7 +12,8 @@ import Data.Map.Strict qualified as Map
 import Data.Text qualified as T
 import Data.Text.IO qualified as T
 import System.Environment (getArgs)
-import Y2025.Day01 (solution)
+import Y2025.Day01 qualified as D01
+import Y2025.Day02 qualified as D02
 
 -- Existential wrapper so we can store heterogeneous solutions in the registry.
 data SomeSolution
@@ -21,7 +22,8 @@ data SomeSolution
 registry :: Map.Map (Year, Day) SomeSolution
 registry =
     Map.fromList
-        [ ((2025, 1), SomeSolution solution)
+        [ ((2025, 1), SomeSolution D01.solution)
+        , ((2025, 2), SomeSolution D02.solution)
         ]
 
 -- Submission mode for the CLI.
@@ -75,7 +77,7 @@ runDayCLI mode year day =
                     <> show year
                     <> " day "
                     <> show day
-        Just (SomeSolution _) -> do
+        Just (SomeSolution solution) -> do
             input <- loadInput year day
             case solution.parse input of
                 Left err ->

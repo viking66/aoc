@@ -43,6 +43,7 @@ library
         extensions,
     exposed-modules:
         Y2025.Day01,
+        Y2025.Day02,
     -- other-modules:
     -- other-extensions:
     build-depends:
@@ -61,6 +62,7 @@ test-suite aoc-y2025-test
     main-is:            Spec.hs
     other-modules:
         Y2025.Day01Spec,
+        Y2025.Day02Spec,
     build-depends:
         base,
         aoc-core,
