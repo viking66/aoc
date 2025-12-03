@@ -14,6 +14,7 @@ import Data.Text.IO qualified as T
 import System.Environment (getArgs)
 import Y2025.Day01 qualified as D01
 import Y2025.Day02 qualified as D02
+import Y2025.Day03 qualified as D03
 
 -- Existential wrapper so we can store heterogeneous solutions in the registry.
 data SomeSolution
@@ -24,6 +25,7 @@ registry =
     Map.fromList
         [ ((2025, 1), SomeSolution D01.solution)
         , ((2025, 2), SomeSolution D02.solution)
+        , ((2025, 3), SomeSolution D03.solution)
         ]
 
 -- Submission mode for the CLI.
