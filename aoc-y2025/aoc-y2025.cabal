@@ -45,6 +45,7 @@ library
         Y2025.Day01,
         Y2025.Day02,
         Y2025.Day03,
+        Y2025.Day04,
     -- other-modules:
     -- other-extensions:
     build-depends:
@@ -65,6 +66,7 @@ test-suite aoc-y2025-test
         Y2025.Day01Spec,
         Y2025.Day02Spec,
         Y2025.Day03Spec,
+        Y2025.Day04Spec,
     build-depends:
         base,
         aoc-core,
