@@ -18,6 +18,7 @@ import Y2025.Day03 qualified as D03
 import Y2025.Day04 qualified as D04
 import Y2025.Day05 qualified as D05
 import Y2025.Day06 qualified as D06
+import Y2025.Day07 qualified as D07
 
 -- Existential wrapper so we can store heterogeneous solutions in the registry.
 data SomeSolution
@@ -32,6 +33,7 @@ registry =
         , ((2025, 4), SomeSolution D04.solution)
         , ((2025, 5), SomeSolution D05.solution)
         , ((2025, 6), SomeSolution D06.solution)
+        , ((2025, 7), SomeSolution D07.solution)
         ]
 
 -- Submission mode for the CLI.

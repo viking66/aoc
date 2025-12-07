@@ -48,12 +48,15 @@ library
         Y2025.Day04,
         Y2025.Day05,
         Y2025.Day06,
+        Y2025.Day07,
     -- other-modules:
     -- other-extensions:
     build-depends:
         base,
         aoc-core,
+        containers,
         megaparsec,
+        mtl,
         text,
     hs-source-dirs:   src
     default-language: GHC2024
@@ -72,6 +75,7 @@ test-suite aoc-y2025-test
         Y2025.Day04Spec,
         Y2025.Day05Spec,
         Y2025.Day06Spec,
+        Y2025.Day07Spec,
     build-depends:
         base,
         aoc-core,
