@@ -24,7 +24,7 @@ spec = do
         it "echoes the input for both parts" $
             shouldParse solution exampleInput $ \parsed -> do
                 solution.part1 parsed `shouldBe` 7
-                solution.part2 parsed `shouldBe` 0
+                solution.part2 parsed `shouldBe` 33
 
 exampleInput :: Text
 exampleInput =

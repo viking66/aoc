@@ -6,10 +6,13 @@ module Y2025.Day10 (
 
 import AOC.Solution
 import Control.Applicative (Alternative ((<|>)), some)
-import Data.List (find)
+import Data.List (find, (!?))
+import Data.Map.Strict qualified as M
+import Data.Maybe (fromMaybe, mapMaybe)
 import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Void (Void)
+import Debug.Trace (trace)
 import Text.Megaparsec (
     MonadParsec (eof),
     Parsec,
@@ -22,27 +25,21 @@ import Text.Megaparsec (
 import Text.Megaparsec.Char (char, eol, space1)
 import Text.Megaparsec.Char.Lexer qualified as L
 
-data Machine = Machine
-    { diagram :: [ButtonState]
-    , buttons :: [[Int]]
-    , joltage :: [Int]
-    }
+data Machine = Machine [ButtonState] Buttons Joltage
     deriving (Show, Eq)
 
 data ButtonState = Off | On
     deriving (Show, Eq)
 
-flip' :: ButtonState -> ButtonState
-flip' = \case
-    Off -> On
-    On -> Off
+type Buttons = [[Int]]
+type Joltage = [Int]
 
 solution :: Solution [Machine] Int Int
 solution =
     Solution
         { parse = parseMachine
         , part1 = part1
-        , part2 = const 0
+        , part2 = part2
         }
 
 type Parser = Parsec Void String
@@ -88,13 +85,61 @@ joltageP = do
     pure xs
 
 part1 :: [Machine] -> Int
-part1 = sum . map countPresses
+part1 =
+    sum . map (\(Machine target buttons _) -> countPresses target (allSeqs buttons))
   where
-    countPresses m =
-        maybe 0 fst
-            . find ((== m.diagram) . snd)
-            . (\ss -> zip (map length ss) (map (toggle (replicate (length m.diagram) Off)) ss))
-            $ allSeqs m.buttons
     allSeqs as = [] : concatMap (\bs -> map (: bs) as) (allSeqs as)
-    toggle = foldl' toggle1
-    toggle1 bs ns = zipWith (\i b -> (if i `elem` ns then flip' b else b)) [0 ..] bs
+    countPresses target =
+        maybe 0 fst
+            . find ((== target) . snd)
+            . (\ss -> zip (map length ss) (map (foldl' update initialState) ss))
+      where
+        update bs ns = zipWith (\i b -> (if i `elem` ns then toggle b else b)) [0 ..] bs
+        initialState = replicate (length target) Off
+        toggle x = if x == On then Off else On
+
+part2 :: [Machine] -> Int
+part2 =
+    sum . map solveMachine
+  where
+    solveMachine :: Machine -> Int
+    solveMachine (Machine _ buttons target) = fromMaybe 0 (fst (go M.empty 0 target))
+      where
+        pressPool = concatMap (maxCopies target) buttons
+
+        go
+            :: M.Map (Int, [Int]) (Maybe Int)
+            -> Int
+            -> [Int]
+            -> (Maybe Int, M.Map (Int, [Int]) (Maybe Int))
+        go memo i t'
+            | all (== 0) t' = (Just 0, memo)
+            | any (< 0) t' = (Nothing, memo)
+            | i >= length pressPool = (Nothing, memo)
+            | otherwise = trace (show i <> "--" <> show t') $
+                case M.lookup (i, t') memo of
+                    Just cached -> (cached, memo)
+                    Nothing ->
+                        let x = pressPool !! i
+
+                            (takeRes, memo1) = go memo (i + 1) (mashButtons t' x)
+                            takeRes' = (1 +) <$> takeRes
+
+                            (skipRes, memo2) = go memo1 (i + 1) t'
+
+                            res = minMaybe takeRes' skipRes
+                            memo3 = M.insert (i, t') res memo2
+                         in (res, memo3)
+
+    minMaybe (Just a) (Just b) = Just (min a b)
+    minMaybe (Just a) Nothing = Just a
+    minMaybe Nothing (Just b) = Just b
+    minMaybe Nothing Nothing = Nothing
+
+    mashButtons t' bs = zipWith (\i x -> if i `elem` bs then x - 1 else x) [0 ..] t'
+
+    maxCopies t bs = replicate k bs
+      where
+        k = minimum' (mapMaybe (t !?) bs)
+        minimum' [] = 0
+        minimum' xs = minimum xs
